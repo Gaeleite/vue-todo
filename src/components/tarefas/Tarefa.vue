@@ -16,14 +16,10 @@
       <v-list-item-title> {{ tarefa.titulo }} </v-list-item-title>
 
       <template v-slot:append>
-          <v-btn
-            color="red lighten-1"
-            icon="mdi-trash-can"
-            variant="text"
-            aria-label="Excluir tarefa"
-            title="Excluir tarefa"
-            @click="$emit('excluir', tarefa.id)"
-          ></v-btn>
+          <TarefaMenu
+            :tarefa="tarefa"
+            @excluir="$emit('excluir', $event)"
+          />
         </template>
       
     </v-list-item>
@@ -32,7 +28,12 @@
 </template>
 
 <script>
+import TarefaMenu from './TarefaMenu.vue';
+
 export default {
+  components: {
+    TarefaMenu
+  },
   name: 'ListaDeTarefas',
   emits: ['excluir'],
   props: {
