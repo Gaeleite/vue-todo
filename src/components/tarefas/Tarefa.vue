@@ -19,6 +19,7 @@
           <TarefaMenu
             :tarefa="tarefa"
             @excluir="$emit('excluir', $event)"
+            @editar="$emit('editar', $event)"
           />
         </template>
       
@@ -35,7 +36,7 @@ export default {
     TarefaMenu
   },
   name: 'ListaDeTarefas',
-  emits: ['excluir'],
+  emits: ['excluir', 'editar'],
   props: {
     tarefas: {
       type: Array,
@@ -53,7 +54,10 @@ export default {
 .task-item {
   width: 100%;
   overflow: visible;
-  border-bottom: 1px solid #eeeeee;
+  border: 1px solid #e4ebe7;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  background: rgba(255,255,255,.82);
   transition: background-color 260ms ease, color 260ms ease;
 }
 
@@ -63,7 +67,7 @@ export default {
 }
 
 .task-completed {
-  background-color: #B8DEF8;
+  background-color: #edf7f1;
 }
 
 .task-completed .v-list-item-title {

@@ -26,7 +26,7 @@
     </v-menu>
 
     <div class="modal-editor-activator">
-      <ModalEditar ref="modalEditar" />
+      <ModalEditar ref="modalEditar" :tarefa="tarefa" @editar="$emit('editar', $event)" />
     </div>
   </div>
 </template>
@@ -41,7 +41,7 @@ export default {
   components: {
     ModalEditar,
   },
-  emits: ['excluir'],
+  emits: ['excluir', 'editar'],
   props: {
     tarefa: {
       type: Object,
@@ -64,7 +64,7 @@ export default {
       }
 
       await nextTick();
-      this.$refs.modalEditar?.$el?.querySelector('button')?.click();
+      this.$refs.modalEditar?.abrir();
     },
   },
 };
